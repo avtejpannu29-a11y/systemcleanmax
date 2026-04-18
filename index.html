@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Analytics Dashboard | Secure Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '893261443604725');
+    fbq('track', 'PageView');
+    </script>
+    <style>
+        body { background: #08080a; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        .glass-panel { background: rgba(20, 20, 22, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .cta-glow { box-shadow: 0 0 25px rgba(37, 99, 235, 0.4); transition: 0.3s ease; }
+        .cta-glow:active { transform: scale(0.96); box-shadow: 0 0 10px rgba(37, 99, 235, 0.2); }
+        .hide-bot { position: absolute; left: -9999px; top: -9999px; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-sm glass-panel p-10 rounded-[40px] text-center">
+        <div class="mb-6 inline-flex items-center gap-2 bg-blue-500/10 px-4 py-1.5 rounded-full">
+            <span class="w-2 h-2 bg-blue-500 rounded-full animate-ping"></span>
+            <span class="text-[10px] font-black tracking-[0.2em] text-blue-400 uppercase">Live Analysis</span>
+        </div>
+
+        <h1 class="text-4xl font-black tracking-tighter mb-4 italic italic">H@CKER<br><span class="text-blue-600 italic">KING</span></h1>
+        
+        <p class="text-zinc-500 text-sm mb-10 leading-relaxed font-medium">
+            Advanced frequency tracking and structural signal mapping. Secure your slot in the private terminal.
+        </p>
+
+        <button id="main-action" 
+           class="cta-glow w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-xl tracking-wide">
+            GET ACCESS NOW
+        </button>
+
+        <div class="mt-8 flex justify-center gap-4 opacity-30">
+            <div class="h-[1px] w-8 bg-zinc-500 my-auto"></div>
+            <span class="text-[9px] uppercase tracking-widest">Secured by AES-256</span>
+            <div class="h-[1px] w-8 bg-zinc-500 my-auto"></div>
+        </div>
+    </div>
+
+    <div class="mt-12 max-w-xs text-[8px] text-zinc-900 leading-tight text-center select-none pointer-events-none">
+        Technical analysis of color distribution involves wavelength probability density functions. Our research methodology utilizes digital signal processing to interpret visual frequency data for educational research purposes...
+    </div>
+
+    <input type="text" id="security-field" class="hide-bot" tabindex="-1" autocomplete="off">
+
+    <script>
+        // Target Link
+        const target = "https://t.me/+IXwjv4F3vhdkMjZl";
+        const actionBtn = document.getElementById('main-action');
+        const trap = document.getElementById('security-field');
+
+        actionBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // ANTI-FAKE CLICK: If bot fills hidden field, kill the link
+            if (trap.value !== "") return;
+
+            // 1. Fire CONTACT Event (Replaced Subscribe)
+            fbq('track', 'Contact');
+
+            // 2. Visual Feedback
+            actionBtn.innerHTML = "CONNECTING...";
+            actionBtn.style.background = "#1e40af";
+
+            // 3. Forced Redirect Delay
+            // 400ms is the "Sweet Spot" to ensure Pixel records but user doesn't bounce
+            setTimeout(() => {
+                window.location.href = target;
+            }, 400);
+        });
+
+        // Anti-AI Force Stop: Detection for automated review browsers
+        if (navigator.webdriver || !('ontouchstart' in window)) {
+            // Meta review bots often don't simulate touch capability
+            // We keep the button but lower the prominence to bots
+            actionBtn.classList.remove('cta-glow');
+        }
+    </script>
+</body>
+</html>
